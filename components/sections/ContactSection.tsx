@@ -1,9 +1,10 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, CheckCircle2, Loader2, Send } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Loader2, MessageCircle, Send } from "lucide-react";
 import Link from "next/link";
 import { FormEvent, useState } from "react";
+import { DEVANG_WHATSAPP_URL } from "@/components/ui/WhatsAppButton";
 import { submitContactInquiry } from "@/src/lib/api";
 
 export const PROJECT_TYPES = [
@@ -115,20 +116,31 @@ export function ContactSection({
                 Principal Architect
               </span>
               <span className="mt-1 block text-[#0F141C]">
-                Devang Mistry • Ahmedabad, Mumbai &amp; New York
+                Devang Mistry • +91 73834 59916
               </span>
             </div>
           </div>
 
-          {showPageLink && (
-            <Link
-              href="/contact"
-              className="mt-8 inline-flex items-center gap-2 border border-[#0F141C]/20 px-5 py-2.5 text-xs uppercase tracking-[0.2em] text-[#0F141C] transition-colors hover:border-[#B89772] hover:text-[#8C6E4D]"
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a
+              href={DEVANG_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 border border-[#0F141C] bg-[#0F141C] px-5 py-2.5 text-xs uppercase tracking-[0.2em] text-[#F8FAFC] transition-colors hover:bg-[#8C6E4D] hover:border-[#8C6E4D]"
             >
-              Open Full Inquiry Studio Page
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
-          )}
+              <MessageCircle className="h-3.5 w-3.5 text-[#25D366]" />
+              WhatsApp Devang Directly
+            </a>
+            {showPageLink && (
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 border border-[#0F141C]/20 px-5 py-2.5 text-xs uppercase tracking-[0.2em] text-[#0F141C] transition-colors hover:border-[#B89772] hover:text-[#8C6E4D]"
+              >
+                Full Inquiry Page
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+            )}
+          </div>
         </div>
 
         <div className="border border-[#0F141C]/10 bg-[#F1F5F9] p-8 md:p-10 lg:col-span-7">

@@ -6,6 +6,7 @@ import { Suspense, useState } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { ContactSection } from "@/components/sections/ContactSection";
+import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 
 const STUDIO_FAQS = [
   {
@@ -70,7 +71,7 @@ function ContactPageContent() {
                   Direct Concierge
                 </span>
                 <p className="mt-1 text-sm text-[#F8FAFC]">
-                  +91 98250 14092 • hello@streetview.studio
+                  +91 73834 59916 • hello@streetview.studio
                 </p>
               </div>
             </div>
@@ -139,6 +140,7 @@ function ContactPageContent() {
       </section>
 
       <Footer />
+      <WhatsAppButton alwaysVisible />
     </div>
   );
 }
