@@ -20,7 +20,7 @@ const DroneSceneCanvas = dynamic(() => import("./DroneSceneCanvas"), {
 });
 
 let cachedWebGlSupport: boolean | null = null;
-const emptySubscribe = () => () => {};
+const emptySubscribe = () => () => { };
 
 function getWebGlSnapshot(): boolean {
   if (cachedWebGlSupport !== null) return cachedWebGlSupport;
@@ -216,8 +216,8 @@ export function DroneExperience() {
         height: !webGlSupported
           ? "auto"
           : performance.isMobile
-          ? "620vh"
-          : "780vh",
+            ? "620vh"
+            : "780vh",
       }}
     >
       {!webGlSupported ? (
@@ -377,16 +377,15 @@ export function DroneExperience() {
                       active
                         ? "text-white opacity-100"
                         : "text-[#CBD5E1] opacity-0 group-hover:opacity-100"
-                    }`}
+                      }`}
                   >
                     {stage.label}
                   </span>
                   <span
-                    className={`block h-[2px] rounded-full transition-all duration-200 ${
-                      active
+                    className={`block h-[2px] rounded-full transition-all duration-200 ${active
                         ? "w-6 bg-[#D8B888]"
                         : "w-2.5 bg-white/35 group-hover:w-4 group-hover:bg-white/80"
-                    }`}
+                      }`}
                   />
                 </button>
               );

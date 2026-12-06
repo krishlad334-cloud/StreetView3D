@@ -23,9 +23,9 @@ const TRANSFORMATIONS: TransformationItem[] = [
     beforeLabel: "Bare Concrete Shell",
     afterLabel: "Finished StreetView Salon",
     beforeImage:
-      "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=80",
     afterImage:
-      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80",
     notes:
       "Transformed raw structural framing into a serene marble-and-walnut living salon with integrated 2700K cove illumination.",
   },
@@ -36,9 +36,9 @@ const TRANSFORMATIONS: TransformationItem[] = [
     beforeLabel: "Raw Architectural Core",
     afterLabel: "Waterfall Stone Kitchen",
     beforeImage:
-      "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80",
     afterImage:
-      "https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?auto=format&fit=crop&w=1200&q=80",
     notes:
       "Replaced exposed masonry utilities with a monolithic quartzite waterfall island and matte charcoal pocket pantry walls.",
   },
@@ -49,17 +49,30 @@ const TRANSFORMATIONS: TransformationItem[] = [
     beforeLabel: "Unfinished Studio Shell",
     afterLabel: "Minimal Luxury Study",
     beforeImage:
-      "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80",
     afterImage:
-      "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=80",
     notes:
       "Converted an open concrete shell into a quiet oak-and-travertine executive study with acoustic glazing and backlit millwork.",
   },
 ];
 
+const FALLBACK_BEFORE =
+  "data:image/svg+xml;utf8," +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675"><rect width="1200" height="675" fill="#d8dee6"/><path d="M120 560 L120 140 L1080 140 L1080 560" stroke="#94a3b8" stroke-width="4" fill="none"/><line x1="120" y1="350" x2="1080" y2="350" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="10 10"/><text x="600" y="340" text-anchor="middle" font-family="sans-serif" font-size="24" fill="#475569">ARCHITECTURAL SHELL CONCEPT</text></svg>`
+  );
+
+const FALLBACK_AFTER =
+  "data:image/svg+xml;utf8," +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675"><rect width="1200" height="675" fill="#1e293b"/><rect x="140" y="150" width="920" height="400" fill="#334155" stroke="#b89772" stroke-width="3"/><text x="600" y="355" text-anchor="middle" font-family="serif" font-size="28" fill="#f8fafc">FINISHED STREETVIEW INTERIOR</text></svg>`
+  );
+
 export function BeforeAfterSection() {
   const [activeIdx, setActiveIdx] = useState(0);
-  const [sliderPct, setSliderPct] = useState(52);
+  const [sliderPct, setSliderPct] = useState(50);
+  const [failedUrls, setFailedUrls] = useState<Record<string, boolean>>({});
 
   const current = TRANSFORMATIONS[activeIdx];
   const {
@@ -71,6 +84,9 @@ export function BeforeAfterSection() {
     afterImage,
     notes,
   } = current;
+
+  const resolvedBefore = failedUrls[beforeImage] ? FALLBACK_BEFORE : beforeImage;
+  const resolvedAfter = failedUrls[afterImage] ? FALLBACK_AFTER : afterImage;
 
   return (
     <section className="bg-[#F1F5F9] px-6 py-24 text-[#0F141C] md:py-32 lg:px-10">
@@ -104,13 +120,18 @@ export function BeforeAfterSection() {
         </div>
 
         {/* Interactive Split Comparison Viewport */}
-        <div className="relative mt-12 aspect-[16/9] w-full overflow-hidden border border-[#0F141C]/15 bg-[#0F141C] select-none">
+        <div className="relative mt-12 h-[320px] w-full overflow-hidden border border-[#0F141C]/15 bg-[#E2E8F0] select-none sm:h-[460px] lg:h-[580px]">
           {/* After Image (Full Background) */}
           <Image
-            src={afterImage}
+            src={resolvedAfter}
             alt={`${label} — ${afterLabel}`}
             fill
+            unoptimized
+            loading="eager"
             sizes="100vw"
+            onError={() =>
+              setFailedUrls((prev) => ({ ...prev, [afterImage]: true }))
+            }
             className="object-cover"
           />
 
@@ -120,29 +141,34 @@ export function BeforeAfterSection() {
             style={{ clipPath: `inset(0 ${100 - sliderPct}% 0 0)` }}
           >
             <Image
-              src={beforeImage}
+              src={resolvedBefore}
               alt={`${label} — ${beforeLabel}`}
               fill
+              unoptimized
+              loading="eager"
               sizes="100vw"
-              className="object-cover grayscale-[35%] contrast-105"
+              onError={() =>
+                setFailedUrls((prev) => ({ ...prev, [beforeImage]: true }))
+              }
+              className="object-cover grayscale-[25%] contrast-105"
             />
           </div>
 
           {/* Labels */}
-          <span className="pointer-events-none absolute left-4 top-4 bg-[#0F141C]/80 px-3 py-1 text-[10px] uppercase tracking-[0.22em] text-[#F8FAFC] backdrop-blur-md">
+          <span className="pointer-events-none absolute left-4 top-4 z-10 bg-[#0F141C]/85 px-3 py-1 text-[10px] uppercase tracking-[0.22em] text-[#F8FAFC] backdrop-blur-md">
             Before • {beforeLabel}
           </span>
-          <span className="pointer-events-none absolute right-4 top-4 bg-[#B89772]/90 px-3 py-1 text-[10px] uppercase tracking-[0.22em] text-[#0F141C] font-medium backdrop-blur-md">
+          <span className="pointer-events-none absolute right-4 top-4 z-10 bg-white/92 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.22em] text-[#0F141C] backdrop-blur-md">
             After • {afterLabel}
           </span>
 
           {/* Vertical Divider Line + Handle */}
           <div
-            className="pointer-events-none absolute inset-y-0 z-10 w-[2px] bg-[#F8FAFC] shadow-lg"
+            className="pointer-events-none absolute inset-y-0 z-10 w-[2px] bg-white shadow-lg"
             style={{ left: `${sliderPct}%` }}
           >
-            <div className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#B89772] bg-[#0F141C] text-[#F8FAFC] shadow-xl">
-              <MoveHorizontal className="h-4 w-4 text-[#B89772]" />
+            <div className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#B89772] bg-[#0F141C] text-white shadow-xl">
+              <MoveHorizontal className="h-4 w-4 text-[#D8B888]" />
             </div>
           </div>
 
