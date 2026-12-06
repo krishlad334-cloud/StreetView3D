@@ -60,7 +60,7 @@ function ContactPageContent() {
                   Flagship Studio
                 </span>
                 <p className="mt-1 text-sm text-[#F8FAFC]">
-                  Sindhu Bhavan Marg, Ahmedabad
+                  Navsari, Gujarat – 39645, India
                 </p>
               </div>
             </div>

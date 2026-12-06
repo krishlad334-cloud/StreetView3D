@@ -21,8 +21,6 @@ export function Footer() {
           </h3>
           <ul className="mt-4 space-y-2.5 text-sm font-light text-[#CBD5E1]">
             <li>Navsari, Gujarat – 39645, India</li>
-            <li>Mumbai • Lower Parel Design District</li>
-            <li>New York • 458 Broome St, Tribeca</li>
             <li>hello@streetview.studio • +91 73834 59916</li>
           </ul>
         </div>
