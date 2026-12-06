@@ -2,7 +2,8 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  Compass,
+  ChevronUp,
+  Layers,
   Maximize2,
   Minimize2,
   Pause,
@@ -104,6 +105,7 @@ export function DroneExperience() {
   const [progressPct, setProgressPct] = useState(0);
   const [autoFly, setAutoFly] = useState(false);
   const [sceneReady, setSceneReady] = useState(false);
+  const [roomMenuOpen, setRoomMenuOpen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
 
   const performance = useDevicePerformance();
@@ -113,6 +115,12 @@ export function DroneExperience() {
     getWebGlSnapshot,
     getServerWebGlSnapshot
   );
+
+  // Safety timeout so loading badge never remains stuck
+  useEffect(() => {
+    const timer = window.setTimeout(() => setSceneReady(true), 1400);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     const { ScrollTrigger } = ensureGsapRegistered();
@@ -187,7 +195,6 @@ export function DroneExperience() {
     };
   }, [autoFly]);
 
-  // Sync fullscreen state
   useEffect(() => {
     const onFsChange = () => {
       setIsFullscreen(Boolean(document.fullscreenElement));
@@ -198,6 +205,7 @@ export function DroneExperience() {
 
   const jumpToStage = useCallback((stageIndex: number) => {
     setAutoFly(false);
+    setRoomMenuOpen(false);
     const container = containerRef.current;
     const stage = DRONE_STAGES[stageIndex];
     if (!container || !stage) return;
@@ -211,6 +219,7 @@ export function DroneExperience() {
 
   const restartJourney = useCallback(() => {
     setAutoFly(false);
+    setRoomMenuOpen(false);
     const container = containerRef.current;
     if (!container) return;
     window.scrollTo({ top: container.offsetTop, behavior: "smooth" });
@@ -240,7 +249,6 @@ export function DroneExperience() {
     description,
     highlights,
     materials,
-    align,
   } = currentStage;
 
   return (
@@ -273,188 +281,102 @@ export function DroneExperience() {
             />
           </SceneErrorBoundary>
 
-          {/* Subtle non-blocking initial WebGL loading indicator */}
+          {/* Subtle centered loading indicator (fades immediately on first frame) */}
           <AnimatePresence>
             {!sceneReady && (
               <motion.div
                 initial={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.4 }}
-                className="pointer-events-none absolute inset-x-0 top-24 z-30 flex justify-center"
+                transition={{ duration: 0.45 }}
+                className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center bg-[#0D1117]/40 backdrop-blur-[2px]"
               >
-                <div className="border border-[#C86D44]/40 bg-[#0D1117]/80 px-5 py-2 text-[11px] uppercase tracking-[0.26em] text-[#CBD5E1] backdrop-blur-md">
-                  Loading 3D Architectural Villa...
+                <div className="border border-[#C86D44]/40 bg-[#0D1117]/85 px-5 py-2.5 text-[11px] uppercase tracking-[0.26em] text-[#CBD5E1]">
+                  Preparing 3D Residence...
                 </div>
               </motion.div>
             )}
           </AnimatePresence>
 
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#0D1117]/85 to-transparent" />
+          {/* Soft bottom gradient for clean typography contrast */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-[#0D1117]/90 via-[#0D1117]/35 to-transparent" />
 
-          {/* Top Control Bar: Auto-Tour, Restart, Sound, Fullscreen */}
-          <div className="absolute right-6 top-20 z-30 flex flex-wrap items-center gap-2 lg:right-10">
-            <button
-              type="button"
-              onClick={() => setAutoFly((prev) => !prev)}
-              className={`inline-flex items-center gap-1.5 border px-3.5 py-1.5 text-[10px] uppercase tracking-[0.2em] backdrop-blur-md transition-colors ${
-                autoFly
-                  ? "border-[#C86D44] bg-[#C86D44] text-[#0D1117]"
-                  : "border-white/20 bg-[#0D1117]/65 text-[#F7F8FA] hover:border-[#C86D44]"
-              }`}
-            >
-              {autoFly ? (
-                <>
-                  <Pause className="h-3 w-3" /> Pause Tour
-                </>
-              ) : (
-                <>
-                  <Play className="h-3 w-3" /> Explore All Rooms
-                </>
-              )}
-            </button>
-
-            <button
-              type="button"
-              onClick={restartJourney}
-              title="Restart Drone Journey"
-              className="inline-flex items-center gap-1.5 border border-white/20 bg-[#0D1117]/65 px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] text-[#CBD5E1] backdrop-blur-md hover:border-[#C86D44] hover:text-[#F7F8FA]"
-            >
-              <RotateCcw className="h-3 w-3" />
-              <span className="hidden sm:inline">Restart</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={toggleSound}
-              title={soundEnabled ? "Mute Ambient Audio" : "Enable Ambient Audio"}
-              className="inline-flex items-center justify-center border border-white/20 bg-[#0D1117]/65 p-1.5 text-[#CBD5E1] backdrop-blur-md hover:border-[#C86D44] hover:text-[#F7F8FA]"
-              aria-label="Toggle sound"
-            >
-              {soundEnabled ? (
-                <Volume2 className="h-3.5 w-3.5 text-[#C86D44]" />
-              ) : (
-                <VolumeX className="h-3.5 w-3.5" />
-              )}
-            </button>
-
-            <button
-              type="button"
-              onClick={toggleFullscreen}
-              title={isFullscreen ? "Exit Fullscreen" : "Fullscreen Mode"}
-              className="inline-flex items-center justify-center border border-white/20 bg-[#0D1117]/65 p-1.5 text-[#CBD5E1] backdrop-blur-md hover:border-[#C86D44] hover:text-[#F7F8FA]"
-              aria-label="Toggle fullscreen"
-            >
-              {isFullscreen ? (
-                <Minimize2 className="h-3.5 w-3.5 text-[#C86D44]" />
-              ) : (
-                <Maximize2 className="h-3.5 w-3.5" />
-              )}
-            </button>
-          </div>
-
-          {/* Interactive 7-Room Navigation Strip (Desktop Top-Left) */}
-          <div className="absolute left-6 top-20 z-30 hidden max-w-2xl flex-wrap gap-1.5 xl:flex lg:left-10">
-            {DRONE_STAGES.map((stage, idx) => {
-              const active = idx === activeStageIdx;
-              return (
-                <button
-                  key={stage.id}
-                  type="button"
-                  onClick={() => jumpToStage(idx)}
-                  className={`border px-2.5 py-1 text-[10px] uppercase tracking-[0.18em] backdrop-blur-md transition-colors ${
-                    active
-                      ? "border-[#C86D44] bg-[#C86D44] text-[#0D1117] font-medium"
-                      : "border-white/15 bg-[#0D1117]/60 text-[#CBD5E1] hover:border-[#C86D44]"
-                  }`}
-                >
-                  {stage.index} {stage.label}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Opening Hero OR Active Room Details Card */}
+          {/* Minimal Editorial Hero OR Compact Active Room Card (Lower-Left) */}
           <AnimatePresence mode="wait">
             {showOpeningHero ? (
               <motion.div
                 key="opening-hero"
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -14 }}
-                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                className="pointer-events-none absolute bottom-12 left-6 right-6 z-20 max-w-xl md:bottom-16 md:left-12"
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                className="pointer-events-none absolute bottom-24 left-6 right-6 z-20 max-w-lg md:bottom-24 md:left-12"
               >
-                <h1 className="font-serif-display text-4xl font-light tracking-[0.06em] text-[#F7F8FA] drop-shadow-md sm:text-5xl md:text-6xl">
+                <p className="text-[10px] uppercase tracking-[0.34em] text-[#C86D44]">
+                  StreetView • 7-Room Drone Tour
+                </p>
+                <h1 className="font-serif-display mt-2.5 text-3xl font-light leading-[1.08] tracking-[0.04em] text-[#F7F8FA] drop-shadow sm:text-4xl md:text-5xl">
                   DESIGN BEYOND IMAGINATION
                 </h1>
-                <p className="mt-3 text-sm font-light tracking-wide text-[#E1E6ED] sm:text-base">
-                  Where architecture meets extraordinary living — explore 7 curated
-                  3D interior worlds.
+                <p className="mt-2.5 text-sm font-light text-[#CBD5E1]">
+                  Where architecture meets extraordinary living.
                 </p>
 
-                <div className="pointer-events-auto mt-6 flex flex-wrap items-center gap-3">
+                <div className="pointer-events-auto mt-5 flex flex-wrap items-center gap-3">
                   <button
                     type="button"
                     onClick={() => setAutoFly(true)}
-                    className="group inline-flex items-center gap-2.5 border border-[#C86D44] bg-[#C86D44] px-7 py-3 text-xs font-medium uppercase tracking-[0.24em] text-[#0D1117] transition-all duration-300 hover:bg-[#DC8762]"
+                    className="inline-flex items-center gap-2 bg-[#C86D44] px-6 py-3 text-[11px] font-medium uppercase tracking-[0.22em] text-[#0D1117] transition-colors hover:bg-[#DC8762]"
                   >
                     <Play className="h-3.5 w-3.5 fill-current" />
-                    EXPLORE ALL ROOMS
+                    Explore All Rooms
                   </button>
-
                   <button
                     type="button"
                     onClick={() => jumpToStage(1)}
-                    className="inline-flex items-center gap-2 border border-white/30 bg-[#0D1117]/55 px-5 py-3 text-xs uppercase tracking-[0.22em] text-[#F7F8FA] backdrop-blur-md transition-colors hover:border-[#C86D44]"
+                    className="border border-white/25 bg-[#0D1117]/60 px-5 py-3 text-[11px] uppercase tracking-[0.2em] text-[#F7F8FA] backdrop-blur-md transition-colors hover:border-[#C86D44]"
                   >
-                    Start in Living Room
+                    Enter Villa
                   </button>
                 </div>
               </motion.div>
             ) : (
               <motion.div
                 key={id}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                className={`pointer-events-none absolute bottom-10 inset-x-6 z-20 flex md:bottom-12 md:inset-x-12 ${
-                  align === "right" ? "justify-end" : "justify-start"
-                }`}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                className="pointer-events-none absolute bottom-24 left-6 right-6 z-20 max-w-md md:bottom-24 md:left-12"
               >
-                <div className="pointer-events-auto max-w-md border border-[#C86D44]/35 bg-[#0D1117]/80 p-6 backdrop-blur-xl">
-                  <div className="flex items-center justify-between gap-4">
-                    <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.26em] text-[#C86D44]">
-                      <span>{index} / 07</span>
-                      <span className="h-[1px] w-4 bg-[#C86D44]/60" />
-                      <span>{label}</span>
-                    </div>
-                    <span className="border border-white/15 px-2 py-0.5 text-[9px] uppercase tracking-[0.2em] text-[#CBD5E1]">
+                <div className="pointer-events-auto border border-white/10 bg-[#0D1117]/75 p-5 backdrop-blur-xl">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-[10px] uppercase tracking-[0.26em] text-[#C86D44]">
+                      {index} / 07 • {label}
+                    </span>
+                    <span className="text-[10px] uppercase tracking-[0.18em] text-[#94A3B8]">
                       {category}
                     </span>
                   </div>
 
-                  <h2 className="font-serif-display mt-3 text-3xl font-light tracking-wide text-[#F7F8FA]">
+                  <h2 className="font-serif-display mt-2 text-2xl font-light text-[#F7F8FA] sm:text-3xl">
                     {headline}
                   </h2>
 
-                  <p className="mt-2 text-sm font-light leading-relaxed text-[#CBD5E1]">
+                  <p className="mt-1.5 text-xs font-light leading-relaxed text-[#CBD5E1] sm:text-sm">
                     {description}
                   </p>
 
-                  {/* Main Design Highlights */}
-                  <div className="mt-3 flex flex-wrap gap-2 text-[10px] text-[#E6B89C]">
+                  <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-[#E6B89C]">
                     {highlights.map((hl) => (
                       <span key={hl}>• {hl}</span>
                     ))}
                   </div>
 
-                  {/* Furniture & Materials */}
-                  <div className="mt-3 flex flex-wrap gap-1.5 border-t border-white/10 pt-3">
+                  <div className="mt-3 flex flex-wrap gap-1.5 border-t border-white/10 pt-2.5">
                     {materials.map((item) => (
                       <span
                         key={item}
-                        className="border border-white/15 bg-white/5 px-2 py-0.5 text-[10px] uppercase tracking-[0.14em] text-[#E1E6ED]"
+                        className="bg-white/5 px-2 py-0.5 text-[10px] tracking-wider text-[#E1E6ED]"
                       >
                         {item}
                       </span>
@@ -465,37 +387,35 @@ export function DroneExperience() {
             )}
           </AnimatePresence>
 
-          {/* Right-side Active Room Indicator Rail */}
-          <div className="absolute right-5 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-end gap-3 md:right-8 md:flex">
-            <div className="mb-1 flex items-center gap-1.5 text-[10px] uppercase tracking-[0.24em] text-[#E1E6ED]">
-              <Compass className="h-3 w-3 text-[#C86D44]" />
-              <span>{progressPct}%</span>
-            </div>
-
+          {/* Ultra-Clean Minimal Right-Edge Step Indicator (Ticks Only + Hover Label) */}
+          <div className="absolute right-6 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-end gap-3 md:flex">
+            <span className="mb-1 text-[10px] tracking-[0.2em] text-[#94A3B8]">
+              {progressPct}%
+            </span>
             {DRONE_STAGES.map((stage, idx) => {
-              const isActive = idx === activeStageIdx;
+              const active = idx === activeStageIdx;
               return (
                 <button
                   key={stage.id}
                   type="button"
                   onClick={() => jumpToStage(idx)}
-                  className="group flex items-center gap-3 text-right"
-                  aria-label={`Fly to ${stage.label}`}
+                  aria-label={`Jump to ${stage.label}`}
+                  className="group flex items-center gap-2.5"
                 >
                   <span
-                    className={`text-[10px] uppercase tracking-[0.2em] transition-all duration-300 ${
-                      isActive
-                        ? "translate-x-0 text-[#F7F8FA] opacity-100"
-                        : "translate-x-2 text-[#CBD5E1] opacity-65 group-hover:translate-x-0 group-hover:opacity-100"
+                    className={`text-[10px] uppercase tracking-[0.2em] transition-all duration-200 ${
+                      active
+                        ? "text-[#F7F8FA] opacity-100"
+                        : "text-[#CBD5E1] opacity-0 group-hover:opacity-100"
                     }`}
                   >
-                    {stage.index} {stage.label}
+                    {stage.label}
                   </span>
                   <span
-                    className={`block h-[2px] transition-all duration-300 ${
-                      isActive
-                        ? "w-8 bg-[#C86D44]"
-                        : "w-3.5 bg-white/35 group-hover:w-5 group-hover:bg-[#E1E6ED]"
+                    className={`block h-[2px] rounded-full transition-all duration-200 ${
+                      active
+                        ? "w-6 bg-[#C86D44]"
+                        : "w-2.5 bg-white/30 group-hover:w-4 group-hover:bg-white/70"
                     }`}
                   />
                 </button>
@@ -503,38 +423,118 @@ export function DroneExperience() {
             })}
           </div>
 
-          {/* Mobile Room Selector + Progress */}
-          <div className="absolute bottom-3 left-4 right-4 z-20 flex items-center justify-between gap-3 md:hidden">
-            <select
-              value={activeStageIdx}
-              onChange={(e) => jumpToStage(Number(e.target.value))}
-              aria-label="Select room"
-              className="border border-white/20 bg-[#0D1117]/85 px-2.5 py-1 text-[10px] uppercase tracking-wider text-[#F7F8FA]"
-            >
-              {DRONE_STAGES.map((stage, idx) => (
-                <option key={stage.id} value={idx}>
-                  {stage.index} {stage.label}
-                </option>
-              ))}
-            </select>
-            <div className="h-[2px] flex-1 bg-white/20">
-              <div
-                className="h-full bg-[#C86D44] transition-all duration-150"
-                style={{ width: `${progressPct}%` }}
-              />
+          {/* Single Unified Bottom-Center Glass Control Dock */}
+          <div className="absolute bottom-5 left-1/2 z-30 -translate-x-1/2">
+            {/* Upward Room Navigation Popover */}
+            <AnimatePresence>
+              {roomMenuOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 8 }}
+                  transition={{ duration: 0.2 }}
+                  className="mb-2.5 grid w-72 grid-cols-2 gap-1.5 border border-white/15 bg-[#0D1117]/92 p-2.5 shadow-2xl backdrop-blur-xl sm:w-80"
+                >
+                  {DRONE_STAGES.map((stage, idx) => {
+                    const active = idx === activeStageIdx;
+                    return (
+                      <button
+                        key={stage.id}
+                        type="button"
+                        onClick={() => jumpToStage(idx)}
+                        className={`px-2.5 py-2 text-left text-[10px] uppercase tracking-[0.16em] transition-colors ${
+                          active
+                            ? "bg-[#C86D44] font-medium text-[#0D1117]"
+                            : "bg-white/5 text-[#CBD5E1] hover:bg-white/10 hover:text-[#F7F8FA]"
+                        }`}
+                      >
+                        {stage.index} {stage.label}
+                      </button>
+                    );
+                  })}
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            <div className="flex items-center gap-1 border border-white/15 bg-[#0D1117]/80 px-2 py-1.5 shadow-2xl backdrop-blur-xl">
+              <button
+                type="button"
+                onClick={() => setRoomMenuOpen((v) => !v)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-[10px] uppercase tracking-[0.18em] text-[#F7F8FA] transition-colors hover:text-[#C86D44]"
+              >
+                <Layers className="h-3.5 w-3.5 text-[#C86D44]" />
+                <span className="whitespace-nowrap">
+                  {index} {label}
+                </span>
+                <ChevronUp
+                  className={`h-3 w-3 transition-transform ${
+                    roomMenuOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              <span className="h-4 w-[1px] bg-white/15" />
+
+              <button
+                type="button"
+                onClick={() => setAutoFly((prev) => !prev)}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-[10px] uppercase tracking-[0.18em] transition-colors ${
+                  autoFly
+                    ? "bg-[#C86D44] text-[#0D1117] font-medium"
+                    : "text-[#F7F8FA] hover:text-[#C86D44]"
+                }`}
+              >
+                {autoFly ? (
+                  <>
+                    <Pause className="h-3 w-3" />
+                    <span className="hidden sm:inline">Pause</span>
+                  </>
+                ) : (
+                  <>
+                    <Play className="h-3 w-3" />
+                    <span className="hidden sm:inline">Auto-Fly</span>
+                  </>
+                )}
+              </button>
+
+              <button
+                type="button"
+                onClick={restartJourney}
+                title="Restart Tour"
+                aria-label="Restart Tour"
+                className="p-1.5 text-[#CBD5E1] transition-colors hover:text-[#C86D44]"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+              </button>
+
+              <button
+                type="button"
+                onClick={toggleSound}
+                title={soundEnabled ? "Mute Sound" : "Play Ambient Sound"}
+                aria-label="Toggle ambient sound"
+                className="p-1.5 text-[#CBD5E1] transition-colors hover:text-[#C86D44]"
+              >
+                {soundEnabled ? (
+                  <Volume2 className="h-3.5 w-3.5 text-[#C86D44]" />
+                ) : (
+                  <VolumeX className="h-3.5 w-3.5" />
+                )}
+              </button>
+
+              <button
+                type="button"
+                onClick={toggleFullscreen}
+                title={isFullscreen ? "Exit Fullscreen" : "Fullscreen"}
+                aria-label="Toggle fullscreen"
+                className="p-1.5 text-[#CBD5E1] transition-colors hover:text-[#C86D44]"
+              >
+                {isFullscreen ? (
+                  <Minimize2 className="h-3.5 w-3.5 text-[#C86D44]" />
+                ) : (
+                  <Maximize2 className="h-3.5 w-3.5" />
+                )}
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={() => {
-                setAutoFly(false);
-                document
-                  .getElementById("about")
-                  ?.scrollIntoView({ behavior: "smooth" });
-              }}
-              className="text-[10px] uppercase tracking-[0.18em] text-[#E1E6ED]"
-            >
-              Skip
-            </button>
           </div>
         </div>
       )}

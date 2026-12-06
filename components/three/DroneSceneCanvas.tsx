@@ -64,10 +64,10 @@ function FlightRig({
   onFirstFrame,
 }: DroneSceneCanvasProps) {
   const { camera } = useThree();
-  const droneTargetRef = useRef(new THREE.Vector3(-8.5, 9.6, 28.0));
-  const lookAtRef = useRef(new THREE.Vector3(0, 3.4, 2));
+  const droneTargetRef = useRef(new THREE.Vector3(-1.6, 3.3, 18.2));
+  const lookAtRef = useRef(new THREE.Vector3(0, 2.9, 3.5));
   const doorOpenRef = useRef(0);
-  const smoothedLookAt = useRef(new THREE.Vector3(0, 3.4, 2));
+  const smoothedLookAt = useRef(new THREE.Vector3(0, 2.9, 3.5));
   const ambientLightRef = useRef<THREE.AmbientLight>(null);
   const fogRef = useRef<THREE.FogExp2>(null);
   const signaledReady = useRef(false);
@@ -181,7 +181,7 @@ export default function DroneSceneCanvas({
       <Canvas
         shadows={shadowsEnabled}
         dpr={dpr}
-        camera={{ position: [-7.2, 10.6, 31.2], fov: 48, near: 0.1, far: 180 }}
+        camera={{ position: [-1.2, 3.6, 21.4], fov: 46, near: 0.1, far: 180 }}
         gl={{
           antialias: !isMobile,
           powerPreference: "high-performance",

@@ -22,9 +22,9 @@ export interface FlightSample {
  * 0.95-1.00: Sky Terrace Exit -> Architectural Aerial Overview
  */
 const DRONE_WAYPOINTS: THREE.Vector3[] = [
-  new THREE.Vector3(-8.5, 9.6, 28.0),  // 00: High aerial overview of entire house
-  new THREE.Vector3(3.5, 4.6, 20.5),   // 01: Sweeping over reflecting pool
-  new THREE.Vector3(0.0, 2.35, 12.2),  // 02: Approaching open main glass entrance
+  new THREE.Vector3(-1.6, 3.3, 18.2),  // 00: Eye-level aerial hover framing whole villa & drone
+  new THREE.Vector3(2.2, 3.1, 15.6),   // 01: Sweeping over reflecting pool
+  new THREE.Vector3(0.0, 2.25, 11.8),  // 02: Approaching open main glass entrance
   new THREE.Vector3(0.0, 2.1, 7.2),    // 03: Entering foyer & central hallway
   new THREE.Vector3(-4.2, 1.95, 4.2),  // 04: Gliding into Living Room
   new THREE.Vector3(-6.2, 1.9, 1.5),   // 05: Orbiting Living sofa, coffee table & walnut wall
@@ -49,8 +49,8 @@ const DRONE_WAYPOINTS: THREE.Vector3[] = [
 ];
 
 const LOOK_AT_WAYPOINTS: THREE.Vector3[] = [
-  new THREE.Vector3(0.0, 3.4, 2.0),    // 00: Entire house silhouette
-  new THREE.Vector3(0.0, 2.8, 6.0),    // 01: Illuminated Villa facade
+  new THREE.Vector3(0.0, 2.9, 3.5),    // 00: Balanced Villa facade & glowing interiors
+  new THREE.Vector3(0.0, 2.6, 5.5),    // 01: Illuminated Villa facade
   new THREE.Vector3(0.0, 2.0, 5.0),    // 02: Into glowing entrance hallway
   new THREE.Vector3(-2.5, 1.85, 3.5),  // 03: Toward Living Room
   new THREE.Vector3(-8.4, 1.5, 1.6),   // 04: Living sofa & travertine coffee table
@@ -114,9 +114,9 @@ export function sampleFlightPath(rawProgress: number): FlightSample {
   _right.crossVectors(_tangent, _up).normalize();
 
   const isOutdoor = t < 0.08 || t > 0.94;
-  const followDist = isOutdoor ? 3.1 : 2.1;
-  const followHeight = isOutdoor ? 0.85 : 0.42;
-  const sideBias = isOutdoor ? 0.6 : 0.32;
+  const followDist = isOutdoor ? 3.25 : 2.15;
+  const followHeight = isOutdoor ? 0.32 : 0.42;
+  const sideBias = isOutdoor ? 0.48 : 0.32;
 
   const viewDir = _camOffset.subVectors(_dronePos, _lookTarget);
   if (viewDir.lengthSq() < 1e-5) {
