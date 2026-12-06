@@ -1,0 +1,65 @@
+import Link from "next/link";
+
+export function Footer() {
+  return (
+    <footer className="border-t border-[#C86D44]/25 bg-[#0D1117] px-6 py-16 text-[#E1E6ED] lg:px-10">
+      <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-4">
+        <div className="md:col-span-2">
+          <span className="font-serif-display text-2xl tracking-[0.26em] text-[#F7F8FA]">
+            STREETVIEW
+          </span>
+          <p className="mt-4 max-w-md text-sm font-light leading-relaxed text-[#94A3B8]">
+            Founded by Principal Interior Architect Devang Mistry, StreetView
+            crafts timeless residences, bespoke culinary spaces, and
+            museum-grade commercial sanctuaries.
+          </p>
+        </div>
+
+        <div>
+          <h3 className="text-[11px] uppercase tracking-[0.28em] text-[#C86D44]">
+            Studios &amp; Direct
+          </h3>
+          <ul className="mt-4 space-y-2.5 text-sm font-light text-[#CBD5E1]">
+            <li>Ahmedabad • Sindhu Bhavan Marg</li>
+            <li>Mumbai • Lower Parel Design District</li>
+            <li>New York • 458 Broome St, Tribeca</li>
+            <li>hello@streetview.studio • +91 98250 14092</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 className="text-[11px] uppercase tracking-[0.28em] text-[#C86D44]">
+            Navigation
+          </h3>
+          <ul className="mt-4 space-y-2.5 text-sm font-light text-[#CBD5E1]">
+            <li>
+              <Link href="/#about" className="hover:text-[#C86D44]">
+                About StreetView
+              </Link>
+            </li>
+            <li>
+              <Link href="/#services" className="hover:text-[#C86D44]">
+                Our Services
+              </Link>
+            </li>
+            <li>
+              <Link href="/#portfolio" className="hover:text-[#C86D44]">
+                Selected Portfolio
+              </Link>
+            </li>
+            <li>
+              <Link href="/contact" className="hover:text-[#C86D44]">
+                Inquiry &amp; Consultation
+              </Link>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="mx-auto mt-14 flex max-w-7xl flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-xs text-[#64748B] sm:flex-row sm:items-center">
+        <p>© {new Date().getFullYear()} StreetView Architectural Interiors • Led by Devang Mistry.</p>
+        <p className="tracking-wider">CRAFTED FOR EXTRAORDINARY LIVING</p>
+      </div>
+    </footer>
+  );
+}

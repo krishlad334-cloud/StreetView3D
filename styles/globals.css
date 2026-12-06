@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+:root {
+  --bg-alabaster: #f7f8fa;
+  --bg-mist: #eef1f5;
+  --bg-stone: #e1e6ed;
+  --slate-muted: #8a99a8;
+  --copper: #c86d44;
+  --copper-deep: #a9532e;
+  --obsidian: #0d1117;
+  --obsidian-soft: #161b22;
+  --ink-muted: #576370;
+}
+
+@layer base {
+  html {
+    background-color: var(--obsidian);
+    color: var(--bg-alabaster);
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-alabaster);
+    color: var(--obsidian);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-serif-display {
+    font-family: var(--font-serif), Georgia, serif;
+  }
+}
+
+/* Sleek architectural scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d1117;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(200, 109, 68, 0.5);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 109, 68, 0.85);
+}
+
+/* Custom selection */
+::selection {
+  background-color: rgba(200, 109, 68, 0.28);
+  color: #0d1117;
+}
