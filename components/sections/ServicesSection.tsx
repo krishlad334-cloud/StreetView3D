@@ -32,12 +32,12 @@ export function ServicesSection() {
   return (
     <section
       id="services"
-      className="bg-[#EEF1F5] px-6 py-24 text-[#0D1117] md:py-32 lg:px-10"
+      className="bg-[#F1F5F9] px-6 py-24 text-[#0F141C] md:py-32 lg:px-10"
     >
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.34em] text-[#A9532E]">
+            <p className="text-[11px] uppercase tracking-[0.34em] text-[#8C6E4D]">
               Comprehensive Disciplines
             </p>
             <h2 className="font-serif-display mt-3 text-4xl font-light tracking-tight md:text-5xl">
@@ -58,7 +58,7 @@ export function ServicesSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.6, delay: (index % 3) * 0.08 }}
-              className="group flex flex-col overflow-hidden border border-[#0D1117]/10 bg-[#F7F8FA] transition-all duration-500 hover:-translate-y-1 hover:border-[#C86D44]/65 hover:shadow-xl"
+              className="group flex flex-col overflow-hidden border border-[#0F141C]/10 bg-[#F8FAFC] transition-all duration-500 hover:-translate-y-1 hover:border-[#B89772]/65 hover:shadow-xl"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#E1E6ED]">
                 <Image
@@ -68,14 +68,14 @@ export function ServicesSection() {
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0D1117]/50 via-transparent to-transparent opacity-60 transition-opacity group-hover:opacity-35" />
-                <span className="absolute left-4 top-4 border border-white/25 bg-[#0D1117]/65 px-2.5 py-1 text-[10px] tracking-[0.24em] text-[#F7F8FA] backdrop-blur-sm">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0F141C]/50 via-transparent to-transparent opacity-60 transition-opacity group-hover:opacity-35" />
+                <span className="absolute left-4 top-4 border border-white/25 bg-[#0F141C]/65 px-2.5 py-1 text-[10px] tracking-[0.24em] text-[#F8FAFC] backdrop-blur-sm">
                   0{index + 1}
                 </span>
               </div>
 
               <div className="flex flex-1 flex-col p-7">
-                <h3 className="font-serif-display text-2xl font-normal text-[#0D1117]">
+                <h3 className="font-serif-display text-2xl font-normal text-[#0F141C]">
                   {service.title}
                 </h3>
                 <p className="mt-3 flex-1 text-sm font-light leading-relaxed text-[#576370]">
@@ -87,7 +87,7 @@ export function ServicesSection() {
                     {service.features.slice(0, 3).map((feat) => (
                       <span
                         key={feat}
-                        className="bg-[#EEF1F5] px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] text-[#3B4450]"
+                        className="bg-[#F1F5F9] px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] text-[#3B4450]"
                       >
                         {feat}
                       </span>
@@ -95,17 +95,17 @@ export function ServicesSection() {
                   </div>
                 )}
 
-                <div className="mt-6 flex items-center justify-between border-t border-[#0D1117]/10 pt-4">
+                <div className="mt-6 flex items-center justify-between border-t border-[#0F141C]/10 pt-4">
                   <button
                     type="button"
                     onClick={() => setSelectedService(service)}
-                    className="text-xs uppercase tracking-[0.2em] text-[#576370] transition-colors hover:text-[#0D1117]"
+                    className="text-xs uppercase tracking-[0.2em] text-[#576370] transition-colors hover:text-[#0F141C]"
                   >
                     View Scope
                   </button>
                   <Link
                     href={`/contact?projectType=${encodeURIComponent(service.title)}`}
-                    className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.2em] text-[#A9532E] transition-colors group-hover:text-[#0D1117]"
+                    className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.2em] text-[#8C6E4D] transition-colors group-hover:text-[#0F141C]"
                   >
                     <span>Inquire</span>
                     <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -125,18 +125,18 @@ export function ServicesSection() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedService(null)}
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#0D1117]/75 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#0F141C]/75 p-4 backdrop-blur-sm"
           >
             <motion.div
               initial={{ opacity: 0, y: 20, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.98 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-xl border border-[#C86D44]/30 bg-[#F7F8FA] p-8 text-[#0D1117] shadow-2xl"
+              className="w-full max-w-xl border border-[#B89772]/30 bg-[#F8FAFC] p-8 text-[#0F141C] shadow-2xl"
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <span className="text-[10px] uppercase tracking-[0.28em] text-[#A9532E]">
+                  <span className="text-[10px] uppercase tracking-[0.28em] text-[#8C6E4D]">
                     StreetView Discipline
                   </span>
                   <h3 className="font-serif-display mt-2 text-3xl font-light">
@@ -146,7 +146,7 @@ export function ServicesSection() {
                 <button
                   type="button"
                   onClick={() => setSelectedService(null)}
-                  className="border border-[#0D1117]/15 p-2 text-[#576370] hover:text-[#0D1117]"
+                  className="border border-[#0F141C]/15 p-2 text-[#576370] hover:text-[#0F141C]"
                   aria-label="Close service details"
                 >
                   <X className="h-4 w-4" />
@@ -157,13 +157,13 @@ export function ServicesSection() {
                 {selectedService.description}
               </p>
 
-              <div className="mt-6 space-y-2.5 border-t border-[#0D1117]/10 pt-5">
+              <div className="mt-6 space-y-2.5 border-t border-[#0F141C]/10 pt-5">
                 <span className="block text-[10px] uppercase tracking-[0.24em] text-[#576370]">
                   Key Deliverables
                 </span>
                 {selectedService.features.map((feat) => (
                   <div key={feat} className="flex items-center gap-2.5 text-sm">
-                    <Check className="h-4 w-4 text-[#C86D44]" />
+                    <Check className="h-4 w-4 text-[#B89772]" />
                     <span>{feat}</span>
                   </div>
                 ))}
@@ -172,7 +172,7 @@ export function ServicesSection() {
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   href={`/contact?projectType=${encodeURIComponent(selectedService.title)}`}
-                  className="inline-flex items-center gap-2 bg-[#0D1117] px-6 py-3 text-xs uppercase tracking-[0.22em] text-[#F7F8FA] transition-colors hover:bg-[#C86D44]"
+                  className="inline-flex items-center gap-2 bg-[#0F141C] px-6 py-3 text-xs uppercase tracking-[0.22em] text-[#F8FAFC] transition-colors hover:bg-[#B89772]"
                 >
                   Book Inquiry for This Service
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -180,7 +180,7 @@ export function ServicesSection() {
                 <button
                   type="button"
                   onClick={() => setSelectedService(null)}
-                  className="border border-[#0D1117]/20 px-5 py-3 text-xs uppercase tracking-[0.22em] text-[#576370]"
+                  className="border border-[#0F141C]/20 px-5 py-3 text-xs uppercase tracking-[0.22em] text-[#576370]"
                 >
                   Close
                 </button>

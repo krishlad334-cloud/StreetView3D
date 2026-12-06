@@ -18,7 +18,7 @@ export function ScrollToTop() {
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label="Back to top of drone tour"
-          className="fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center border border-[#C86D44]/60 bg-[#0D1117]/85 text-[#F7F8FA] shadow-lg backdrop-blur-md transition-colors hover:bg-[#C86D44] hover:text-[#0D1117]"
+          className="fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center border border-[#B89772]/60 bg-[#0F141C]/85 text-[#F8FAFC] shadow-lg backdrop-blur-md transition-colors hover:bg-[#B89772] hover:text-[#0F141C]"
         >
           <ArrowUp className="h-4 w-4" />
         </motion.button>

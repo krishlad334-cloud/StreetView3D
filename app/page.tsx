@@ -15,7 +15,7 @@ import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 
 export default function HomePage() {
   return (
-    <main className="relative min-h-screen bg-[#0D1117]">
+    <main className="relative min-h-screen bg-[#0F141C]">
       <Navbar />
       <DroneExperience />
       <AboutSection />

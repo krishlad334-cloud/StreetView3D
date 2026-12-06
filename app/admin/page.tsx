@@ -161,8 +161,8 @@ export default function AdminDashboardPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#0D1117] text-[#F7F8FA]">
-        <Loader2 className="h-7 w-7 animate-spin text-[#C86D44]" />
+      <div className="flex min-h-screen items-center justify-center bg-[#0F141C] text-[#F8FAFC]">
+        <Loader2 className="h-7 w-7 animate-spin text-[#B89772]" />
       </div>
     );
   }
@@ -175,11 +175,11 @@ export default function AdminDashboardPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#0D1117] text-[#F7F8FA]">
-      <header className="border-b border-white/10 bg-[#161B22] px-6 py-4 lg:px-10">
+    <div className="min-h-screen bg-[#0F141C] text-[#F8FAFC]">
+      <header className="border-b border-white/10 bg-[#171E29] px-6 py-4 lg:px-10">
         <div className="mx-auto flex max-w-7xl items-center justify-between">
           <div>
-            <span className="text-[10px] uppercase tracking-[0.28em] text-[#C86D44]">
+            <span className="text-[10px] uppercase tracking-[0.28em] text-[#B89772]">
               StreetView • Admin Console
             </span>
             <h1 className="font-serif-display text-2xl font-light">
@@ -190,7 +190,7 @@ export default function AdminDashboardPage() {
           <div className="flex items-center gap-4">
             <Link
               href="/"
-              className="border border-white/15 px-4 py-2 text-xs uppercase tracking-[0.18em] text-[#CBD5E1] hover:border-[#C86D44]"
+              className="border border-white/15 px-4 py-2 text-xs uppercase tracking-[0.18em] text-[#CBD5E1] hover:border-[#B89772]"
             >
               View Live Site
             </Link>
@@ -215,12 +215,12 @@ export default function AdminDashboardPage() {
         />
 
         {feedback && (
-          <div className="mt-6 flex items-center justify-between border border-[#C86D44]/40 bg-[#C86D44]/10 px-4 py-3 text-xs text-[#E6DDD0]">
+          <div className="mt-6 flex items-center justify-between border border-[#B89772]/40 bg-[#B89772]/10 px-4 py-3 text-xs text-[#E6DDD0]">
             <span>{feedback}</span>
             <button
               type="button"
               onClick={() => setFeedback("")}
-              className="text-[#C86D44]"
+              className="text-[#B89772]"
             >
               Dismiss
             </button>
@@ -235,7 +235,7 @@ export default function AdminDashboardPage() {
               onClick={() => setActiveTab(id)}
               className={`inline-flex items-center gap-2 px-5 py-2.5 text-xs uppercase tracking-[0.2em] ${
                 activeTab === id
-                  ? "bg-[#C86D44] text-[#0D1117]"
+                  ? "bg-[#B89772] text-[#0F141C]"
                   : "border border-white/15 text-[#CBD5E1]"
               }`}
             >

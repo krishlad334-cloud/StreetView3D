@@ -73,11 +73,11 @@ export function BeforeAfterSection() {
   } = current;
 
   return (
-    <section className="bg-[#EEF1F5] px-6 py-24 text-[#0D1117] md:py-32 lg:px-10">
+    <section className="bg-[#F1F5F9] px-6 py-24 text-[#0F141C] md:py-32 lg:px-10">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.34em] text-[#A9532E]">
+            <p className="text-[11px] uppercase tracking-[0.34em] text-[#8C6E4D]">
               Architectural Metamorphosis
             </p>
             <h2 className="font-serif-display mt-3 text-4xl font-light tracking-tight md:text-5xl">
@@ -93,8 +93,8 @@ export function BeforeAfterSection() {
                 onClick={() => setActiveIdx(idx)}
                 className={`border px-4 py-2 text-[11px] uppercase tracking-[0.18em] transition-colors ${
                   idx === activeIdx
-                    ? "border-[#0D1117] bg-[#0D1117] text-[#F7F8FA]"
-                    : "border-[#0D1117]/15 bg-transparent text-[#576370] hover:border-[#C86D44]"
+                    ? "border-[#0F141C] bg-[#0F141C] text-[#F8FAFC]"
+                    : "border-[#0F141C]/15 bg-transparent text-[#576370] hover:border-[#B89772]"
                 }`}
               >
                 {item.label}
@@ -104,7 +104,7 @@ export function BeforeAfterSection() {
         </div>
 
         {/* Interactive Split Comparison Viewport */}
-        <div className="relative mt-12 aspect-[16/9] w-full overflow-hidden border border-[#0D1117]/15 bg-[#0D1117] select-none">
+        <div className="relative mt-12 aspect-[16/9] w-full overflow-hidden border border-[#0F141C]/15 bg-[#0F141C] select-none">
           {/* After Image (Full Background) */}
           <Image
             src={afterImage}
@@ -129,20 +129,20 @@ export function BeforeAfterSection() {
           </div>
 
           {/* Labels */}
-          <span className="pointer-events-none absolute left-4 top-4 bg-[#0D1117]/80 px-3 py-1 text-[10px] uppercase tracking-[0.22em] text-[#F7F8FA] backdrop-blur-md">
+          <span className="pointer-events-none absolute left-4 top-4 bg-[#0F141C]/80 px-3 py-1 text-[10px] uppercase tracking-[0.22em] text-[#F8FAFC] backdrop-blur-md">
             Before • {beforeLabel}
           </span>
-          <span className="pointer-events-none absolute right-4 top-4 bg-[#C86D44]/90 px-3 py-1 text-[10px] uppercase tracking-[0.22em] text-[#0D1117] font-medium backdrop-blur-md">
+          <span className="pointer-events-none absolute right-4 top-4 bg-[#B89772]/90 px-3 py-1 text-[10px] uppercase tracking-[0.22em] text-[#0F141C] font-medium backdrop-blur-md">
             After • {afterLabel}
           </span>
 
           {/* Vertical Divider Line + Handle */}
           <div
-            className="pointer-events-none absolute inset-y-0 z-10 w-[2px] bg-[#F7F8FA] shadow-lg"
+            className="pointer-events-none absolute inset-y-0 z-10 w-[2px] bg-[#F8FAFC] shadow-lg"
             style={{ left: `${sliderPct}%` }}
           >
-            <div className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#C86D44] bg-[#0D1117] text-[#F7F8FA] shadow-xl">
-              <MoveHorizontal className="h-4 w-4 text-[#C86D44]" />
+            <div className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#B89772] bg-[#0F141C] text-[#F8FAFC] shadow-xl">
+              <MoveHorizontal className="h-4 w-4 text-[#B89772]" />
             </div>
           </div>
 
@@ -158,10 +158,10 @@ export function BeforeAfterSection() {
           />
         </div>
 
-        <div className="mt-6 flex flex-col justify-between gap-3 border-t border-[#0D1117]/10 pt-5 sm:flex-row sm:items-center">
+        <div className="mt-6 flex flex-col justify-between gap-3 border-t border-[#0F141C]/10 pt-5 sm:flex-row sm:items-center">
           <div>
-            <p className="font-serif-display text-2xl text-[#0D1117]">{label}</p>
-            <p className="text-xs uppercase tracking-[0.2em] text-[#A9532E]">
+            <p className="font-serif-display text-2xl text-[#0F141C]">{label}</p>
+            <p className="text-xs uppercase tracking-[0.2em] text-[#8C6E4D]">
               {location}
             </p>
           </div>

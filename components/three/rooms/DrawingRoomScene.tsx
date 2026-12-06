@@ -61,7 +61,7 @@ export function DrawingRoomScene({ shadowsEnabled }: RoomProps) {
         {/* Framed Gilded Mirror Over Mantel */}
         <mesh position={[0, 0.65, 0.14]}>
           <cylinderGeometry args={[0.92, 0.92, 0.06, 32]} />
-          <meshStandardMaterial color="#c86d44" metalness={0.85} roughness={0.25} />
+          <meshStandardMaterial color="#B89772" metalness={0.85} roughness={0.25} />
         </mesh>
         <mesh position={[0, 0.65, 0.16]} rotation={[Math.PI / 2, 0, 0]}>
           <cylinderGeometry args={[0.84, 0.84, 0.04, 32]} />
@@ -103,7 +103,7 @@ export function DrawingRoomScene({ shadowsEnabled }: RoomProps) {
       <group position={[0, 0, 0]}>
         <mesh position={[0, 0.22, 0]} castShadow={shadowsEnabled}>
           <cylinderGeometry args={[0.9, 0.72, 0.36, 28]} />
-          <meshStandardMaterial color="#c86d44" metalness={0.85} roughness={0.28} />
+          <meshStandardMaterial color="#B89772" metalness={0.85} roughness={0.28} />
         </mesh>
         <mesh position={[0, 0.42, 0]} castShadow={shadowsEnabled}>
           <cylinderGeometry args={[1.15, 1.15, 0.06, 36]} />

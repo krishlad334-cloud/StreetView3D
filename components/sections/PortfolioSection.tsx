@@ -48,12 +48,12 @@ export function PortfolioSection() {
   return (
     <section
       id="portfolio"
-      className="bg-[#F7F8FA] px-6 py-24 text-[#0D1117] md:py-32 lg:px-10"
+      className="bg-[#F8FAFC] px-6 py-24 text-[#0F141C] md:py-32 lg:px-10"
     >
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.34em] text-[#A9532E]">
+            <p className="text-[11px] uppercase tracking-[0.34em] text-[#8C6E4D]">
               Selected Commissions
             </p>
             <h2 className="font-serif-display mt-3 text-4xl font-light tracking-tight md:text-5xl">
@@ -72,8 +72,8 @@ export function PortfolioSection() {
                   onClick={() => setActiveCategory(category)}
                   className={`border px-3.5 py-1.5 text-[11px] uppercase tracking-[0.18em] transition-all duration-300 ${
                     selected
-                      ? "border-[#0D1117] bg-[#0D1117] text-[#F7F8FA]"
-                      : "border-[#0D1117]/15 bg-transparent text-[#576370] hover:border-[#C86D44] hover:text-[#0D1117]"
+                      ? "border-[#0F141C] bg-[#0F141C] text-[#F8FAFC]"
+                      : "border-[#0F141C]/15 bg-transparent text-[#576370] hover:border-[#B89772] hover:text-[#0F141C]"
                   }`}
                 >
                   {category}
@@ -97,7 +97,7 @@ export function PortfolioSection() {
               >
                 <Link
                   href={`/portfolio/${project.slug}`}
-                  className="group block overflow-hidden border border-[#0D1117]/10 bg-[#EEF1F5]"
+                  className="group block overflow-hidden border border-[#0F141C]/10 bg-[#F1F5F9]"
                 >
                   <div
                     className={`relative w-full overflow-hidden bg-[#E1E6ED] ${
@@ -113,8 +113,8 @@ export function PortfolioSection() {
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0D1117]/75 via-transparent to-transparent" />
-                    <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between text-[#F7F8FA]">
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0F141C]/75 via-transparent to-transparent" />
+                    <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between text-[#F8FAFC]">
                       <div>
                         <span className="text-[10px] uppercase tracking-[0.25em] text-[#E6B89C]">
                           {project.category}
@@ -123,7 +123,7 @@ export function PortfolioSection() {
                           {project.title}
                         </h3>
                       </div>
-                      <span className="flex h-10 w-10 items-center justify-center border border-white/30 bg-white/10 backdrop-blur-md transition-colors group-hover:border-[#C86D44] group-hover:bg-[#C86D44] group-hover:text-[#0D1117]">
+                      <span className="flex h-10 w-10 items-center justify-center border border-white/30 bg-white/10 backdrop-blur-md transition-colors group-hover:border-[#B89772] group-hover:bg-[#B89772] group-hover:text-[#0F141C]">
                         <ArrowUpRight className="h-4 w-4" />
                       </span>
                     </div>
@@ -131,7 +131,7 @@ export function PortfolioSection() {
 
                   <div className="p-6">
                     <div className="flex items-center gap-2 text-xs text-[#576370]">
-                      <MapPin className="h-3.5 w-3.5 text-[#A9532E]" />
+                      <MapPin className="h-3.5 w-3.5 text-[#8C6E4D]" />
                       <span>{project.location}</span>
                       <span>•</span>
                       <span>{project.area}</span>

@@ -48,7 +48,7 @@ export function ServicesManager({
         <button
           type="button"
           onClick={() => setShowForm((v) => !v)}
-          className="inline-flex items-center gap-2 bg-[#C86D44] px-4 py-2 text-xs uppercase tracking-[0.2em] text-[#0D1117]"
+          className="inline-flex items-center gap-2 bg-[#B89772] px-4 py-2 text-xs uppercase tracking-[0.2em] text-[#0F141C]"
         >
           <Plus className="h-3.5 w-3.5" />
           Add Service
@@ -58,14 +58,14 @@ export function ServicesManager({
       {showForm && (
         <form
           onSubmit={handleSubmit}
-          className="grid gap-4 border border-[#C86D44]/30 bg-[#161B22] p-6"
+          className="grid gap-4 border border-[#B89772]/30 bg-[#171E29] p-6"
         >
           <input
             required
             placeholder="Service Title"
             value={draft.title}
             onChange={(e) => setDraft({ ...draft, title: e.target.value })}
-            className="border border-white/15 bg-[#0D1117] px-3 py-2.5 text-sm"
+            className="border border-white/15 bg-[#0F141C] px-3 py-2.5 text-sm"
           />
           <input
             required
@@ -74,7 +74,7 @@ export function ServicesManager({
             onChange={(e) =>
               setDraft({ ...draft, shortDescription: e.target.value })
             }
-            className="border border-white/15 bg-[#0D1117] px-3 py-2.5 text-sm"
+            className="border border-white/15 bg-[#0F141C] px-3 py-2.5 text-sm"
           />
           <textarea
             required
@@ -82,12 +82,12 @@ export function ServicesManager({
             placeholder="Full Service Description"
             value={draft.description}
             onChange={(e) => setDraft({ ...draft, description: e.target.value })}
-            className="border border-white/15 bg-[#0D1117] px-3 py-2.5 text-sm"
+            className="border border-white/15 bg-[#0F141C] px-3 py-2.5 text-sm"
           />
           <div className="flex gap-3">
             <button
               type="submit"
-              className="bg-[#C86D44] px-5 py-2.5 text-xs uppercase tracking-[0.2em] text-[#0D1117]"
+              className="bg-[#B89772] px-5 py-2.5 text-xs uppercase tracking-[0.2em] text-[#0F141C]"
             >
               Save Service
             </button>
@@ -108,7 +108,7 @@ export function ServicesManager({
           return (
             <div
               key={_id || slug}
-              className="flex flex-wrap items-center justify-between gap-4 border border-white/10 bg-[#161B22] p-5"
+              className="flex flex-wrap items-center justify-between gap-4 border border-white/10 bg-[#171E29] p-5"
             >
               <div>
                 <h3 className="font-serif-display text-xl">{title}</h3>
@@ -122,7 +122,7 @@ export function ServicesManager({
                   onClick={() => onToggleActive(service)}
                   className={`border px-3 py-1.5 text-[11px] uppercase tracking-wider ${
                     active
-                      ? "border-[#C86D44] text-[#C86D44]"
+                      ? "border-[#B89772] text-[#B89772]"
                       : "border-white/20 text-[#A89F94]"
                   }`}
                 >

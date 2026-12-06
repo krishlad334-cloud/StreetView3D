@@ -2,10 +2,10 @@ import Link from "next/link";
 
 export function Footer() {
   return (
-    <footer className="border-t border-[#C86D44]/25 bg-[#0D1117] px-6 py-16 text-[#E1E6ED] lg:px-10">
+    <footer className="border-t border-[#B89772]/25 bg-[#0F141C] px-6 py-16 text-[#E1E6ED] lg:px-10">
       <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-4">
         <div className="md:col-span-2">
-          <span className="font-serif-display text-2xl tracking-[0.26em] text-[#F7F8FA]">
+          <span className="font-serif-display text-2xl tracking-[0.26em] text-[#F8FAFC]">
             STREETVIEW
           </span>
           <p className="mt-4 max-w-md text-sm font-light leading-relaxed text-[#94A3B8]">
@@ -16,7 +16,7 @@ export function Footer() {
         </div>
 
         <div>
-          <h3 className="text-[11px] uppercase tracking-[0.28em] text-[#C86D44]">
+          <h3 className="text-[11px] uppercase tracking-[0.28em] text-[#B89772]">
             Studios &amp; Direct
           </h3>
           <ul className="mt-4 space-y-2.5 text-sm font-light text-[#CBD5E1]">
@@ -28,27 +28,27 @@ export function Footer() {
         </div>
 
         <div>
-          <h3 className="text-[11px] uppercase tracking-[0.28em] text-[#C86D44]">
+          <h3 className="text-[11px] uppercase tracking-[0.28em] text-[#B89772]">
             Navigation
           </h3>
           <ul className="mt-4 space-y-2.5 text-sm font-light text-[#CBD5E1]">
             <li>
-              <Link href="/#about" className="hover:text-[#C86D44]">
+              <Link href="/#about" className="hover:text-[#B89772]">
                 About StreetView
               </Link>
             </li>
             <li>
-              <Link href="/#services" className="hover:text-[#C86D44]">
+              <Link href="/#services" className="hover:text-[#B89772]">
                 Our Services
               </Link>
             </li>
             <li>
-              <Link href="/#portfolio" className="hover:text-[#C86D44]">
+              <Link href="/#portfolio" className="hover:text-[#B89772]">
                 Selected Portfolio
               </Link>
             </li>
             <li>
-              <Link href="/contact" className="hover:text-[#C86D44]">
+              <Link href="/contact" className="hover:text-[#B89772]">
                 Inquiry &amp; Consultation
               </Link>
             </li>

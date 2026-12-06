@@ -57,7 +57,7 @@ export function HomeOfficeScene({ shadowsEnabled }: RoomProps) {
                 </mesh>
                 <mesh position={[0, 0.14, 0.35]}>
                   <cylinderGeometry args={[0.09, 0.11, 0.24, 14]} />
-                  <meshStandardMaterial color="#c86d44" metalness={0.75} roughness={0.28} />
+                  <meshStandardMaterial color="#B89772" metalness={0.75} roughness={0.28} />
                 </mesh>
               </group>
             ))}
@@ -95,7 +95,7 @@ export function HomeOfficeScene({ shadowsEnabled }: RoomProps) {
         {/* Burnished Copper Architectural Desk Lamp */}
         <mesh position={[-1.1, 0.98, -0.25]}>
           <cylinderGeometry args={[0.02, 0.03, 0.42, 10]} />
-          <meshStandardMaterial color="#c86d44" metalness={0.9} roughness={0.2} />
+          <meshStandardMaterial color="#B89772" metalness={0.9} roughness={0.2} />
         </mesh>
         <mesh position={[-1.02, 1.2, -0.25]}>
           <boxGeometry args={[0.32, 0.03, 0.08]} />
@@ -138,7 +138,7 @@ export function HomeOfficeScene({ shadowsEnabled }: RoomProps) {
       {/* Linear Architectural Pendant Over Executive Desk */}
       <mesh position={[-0.6, 3.05, -0.4]}>
         <boxGeometry args={[2.8, 0.05, 0.08]} />
-        <meshStandardMaterial color="#c86d44" metalness={0.9} roughness={0.2} />
+        <meshStandardMaterial color="#B89772" metalness={0.9} roughness={0.2} />
       </mesh>
       <mesh position={[-0.6, 3.01, -0.4]}>
         <boxGeometry args={[2.6, 0.025, 0.04]} />

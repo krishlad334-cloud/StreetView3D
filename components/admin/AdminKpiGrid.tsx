@@ -23,20 +23,20 @@ export function AdminKpiGrid({
       {cards.map(({ label, value, accent }) => (
         <div
           key={label}
-          className={`border bg-[#161B22] p-6 ${
-            accent ? "border-[#C86D44]/40" : "border-white/10"
+          className={`border bg-[#171E29] p-6 ${
+            accent ? "border-[#B89772]/40" : "border-white/10"
           }`}
         >
           <span
             className={`text-[10px] uppercase tracking-[0.24em] ${
-              accent ? "text-[#C86D44]" : "text-[#A89F94]"
+              accent ? "text-[#B89772]" : "text-[#A89F94]"
             }`}
           >
             {label}
           </span>
           <p
             className={`font-serif-display mt-2 text-4xl ${
-              accent ? "text-[#C86D44]" : "text-[#F7F8FA]"
+              accent ? "text-[#B89772]" : "text-[#F8FAFC]"
             }`}
           >
             {value}

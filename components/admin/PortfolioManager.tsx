@@ -63,7 +63,7 @@ export function PortfolioManager({
         <button
           type="button"
           onClick={() => setShowForm((v) => !v)}
-          className="inline-flex items-center gap-2 bg-[#C86D44] px-4 py-2 text-xs uppercase tracking-[0.2em] text-[#0D1117]"
+          className="inline-flex items-center gap-2 bg-[#B89772] px-4 py-2 text-xs uppercase tracking-[0.2em] text-[#0F141C]"
         >
           <Plus className="h-3.5 w-3.5" />
           Add Project
@@ -73,21 +73,21 @@ export function PortfolioManager({
       {showForm && (
         <form
           onSubmit={handleSubmit}
-          className="grid gap-4 border border-[#C86D44]/30 bg-[#161B22] p-6 md:grid-cols-2"
+          className="grid gap-4 border border-[#B89772]/30 bg-[#171E29] p-6 md:grid-cols-2"
         >
           <input
             required
             placeholder="Project Title"
             value={draft.title}
             onChange={(e) => setDraft({ ...draft, title: e.target.value })}
-            className="border border-white/15 bg-[#0D1117] px-3 py-2.5 text-sm"
+            className="border border-white/15 bg-[#0F141C] px-3 py-2.5 text-sm"
           />
           <select
             value={draft.category}
             onChange={(e) =>
               setDraft({ ...draft, category: e.target.value as PortfolioCategory })
             }
-            className="border border-white/15 bg-[#0D1117] px-3 py-2.5 text-sm"
+            className="border border-white/15 bg-[#0F141C] px-3 py-2.5 text-sm"
           >
             {PORTFOLIO_CATEGORIES.map((category) => (
               <option key={category} value={category}>
@@ -100,7 +100,7 @@ export function PortfolioManager({
             placeholder="Location (e.g. Ahmedabad, India)"
             value={draft.location}
             onChange={(e) => setDraft({ ...draft, location: e.target.value })}
-            className="border border-white/15 bg-[#0D1117] px-3 py-2.5 text-sm"
+            className="border border-white/15 bg-[#0F141C] px-3 py-2.5 text-sm"
           />
           <input
             required
@@ -109,7 +109,7 @@ export function PortfolioManager({
             onChange={(e) =>
               setDraft({ ...draft, featuredImage: e.target.value })
             }
-            className="border border-white/15 bg-[#0D1117] px-3 py-2.5 text-sm"
+            className="border border-white/15 bg-[#0F141C] px-3 py-2.5 text-sm"
           />
           <input
             required
@@ -118,7 +118,7 @@ export function PortfolioManager({
             onChange={(e) =>
               setDraft({ ...draft, shortDescription: e.target.value })
             }
-            className="border border-white/15 bg-[#0D1117] px-3 py-2.5 text-sm md:col-span-2"
+            className="border border-white/15 bg-[#0F141C] px-3 py-2.5 text-sm md:col-span-2"
           />
           <textarea
             required
@@ -126,12 +126,12 @@ export function PortfolioManager({
             placeholder="Full Architectural Description"
             value={draft.description}
             onChange={(e) => setDraft({ ...draft, description: e.target.value })}
-            className="border border-white/15 bg-[#0D1117] px-3 py-2.5 text-sm md:col-span-2"
+            className="border border-white/15 bg-[#0F141C] px-3 py-2.5 text-sm md:col-span-2"
           />
           <div className="flex gap-3 md:col-span-2">
             <button
               type="submit"
-              className="bg-[#C86D44] px-5 py-2.5 text-xs uppercase tracking-[0.2em] text-[#0D1117]"
+              className="bg-[#B89772] px-5 py-2.5 text-xs uppercase tracking-[0.2em] text-[#0F141C]"
             >
               Save Project
             </button>
@@ -150,10 +150,10 @@ export function PortfolioManager({
         {projects.map(({ _id, slug, category, title, location, area }) => (
           <div
             key={_id || slug}
-            className="flex items-start justify-between gap-4 border border-white/10 bg-[#161B22] p-5"
+            className="flex items-start justify-between gap-4 border border-white/10 bg-[#171E29] p-5"
           >
             <div>
-              <span className="text-[10px] uppercase tracking-[0.22em] text-[#C86D44]">
+              <span className="text-[10px] uppercase tracking-[0.22em] text-[#B89772]">
                 {category}
               </span>
               <h3 className="font-serif-display mt-1 text-xl">{title}</h3>

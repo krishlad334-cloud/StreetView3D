@@ -35,7 +35,7 @@ export function InquiriesManager({
               onClick={() => onFilterChange(status)}
               className={`border px-3 py-1 text-[11px] uppercase tracking-[0.18em] ${
                 statusFilter === status
-                  ? "border-[#C86D44] bg-[#C86D44]/20 text-[#F7F8FA]"
+                  ? "border-[#B89772] bg-[#B89772]/20 text-[#F8FAFC]"
                   : "border-white/15 text-[#A89F94]"
               }`}
             >
@@ -46,7 +46,7 @@ export function InquiriesManager({
       </div>
 
       {inquiries.length === 0 ? (
-        <p className="border border-white/10 bg-[#161B22] p-8 text-center text-sm text-[#A89F94]">
+        <p className="border border-white/10 bg-[#171E29] p-8 text-center text-sm text-[#A89F94]">
           No contact inquiries found for this filter.
         </p>
       ) : (
@@ -65,15 +65,15 @@ export function InquiriesManager({
             }) => (
               <div
                 key={_id}
-                className="border border-white/10 bg-[#161B22] p-6"
+                className="border border-white/10 bg-[#171E29] p-6"
               >
                 <div className="flex flex-col justify-between gap-4 md:flex-row md:items-start">
                   <div>
                     <div className="flex flex-wrap items-center gap-3">
-                      <h3 className="font-serif-display text-xl text-[#F7F8FA]">
+                      <h3 className="font-serif-display text-xl text-[#F8FAFC]">
                         {name}
                       </h3>
-                      <span className="border border-[#C86D44]/40 px-2.5 py-0.5 text-[10px] uppercase tracking-[0.18em] text-[#C86D44]">
+                      <span className="border border-[#B89772]/40 px-2.5 py-0.5 text-[10px] uppercase tracking-[0.18em] text-[#B89772]">
                         {projectType}
                       </span>
                       <span className="text-xs text-[#A89F94]">{budget}</span>
@@ -92,7 +92,7 @@ export function InquiriesManager({
                       onChange={(e) =>
                         onStatusChange(_id, e.target.value as InquiryStatus)
                       }
-                      className="border border-white/15 bg-[#0D1117] px-3 py-2 text-xs uppercase tracking-wider text-[#F7F8FA]"
+                      className="border border-white/15 bg-[#0F141C] px-3 py-2 text-xs uppercase tracking-wider text-[#F8FAFC]"
                     >
                       {INQUIRY_STATUSES.map((st) => (
                         <option key={st} value={st}>

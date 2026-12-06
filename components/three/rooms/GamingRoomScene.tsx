@@ -74,7 +74,7 @@ export function GamingRoomScene({ shadowsEnabled }: RoomProps) {
         {[-1.95, 1.95].map((lx) => (
           <mesh key={lx} position={[lx, 0.36, 0]}>
             <boxGeometry args={[0.08, 0.72, 0.9]} />
-            <meshStandardMaterial color="#0d1117" metalness={0.8} roughness={0.3} />
+            <meshStandardMaterial color="#0F141C" metalness={0.8} roughness={0.3} />
           </mesh>
         ))}
 

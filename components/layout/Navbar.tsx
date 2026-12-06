@@ -25,14 +25,14 @@ export function Navbar({ solidDefault = false }: { solidDefault?: boolean }) {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
         isScrolled
-          ? "border-b border-white/10 bg-[#0D1117]/90 py-3.5 backdrop-blur-xl"
-          : "bg-gradient-to-b from-[#0D1117]/75 to-transparent py-5"
+          ? "border-b border-white/10 bg-[#0F141C]/90 py-3.5 backdrop-blur-xl"
+          : "bg-gradient-to-b from-[#0F141C]/75 to-transparent py-5"
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 lg:px-10">
         {/* Clean Editorial Studio Wordmark */}
         <Link href="/" className="group leading-none">
-          <span className="font-serif-display block text-xl tracking-[0.28em] text-[#F7F8FA] transition-colors group-hover:text-[#C86D44]">
+          <span className="font-serif-display block text-xl tracking-[0.28em] text-[#F8FAFC] transition-colors group-hover:text-[#B89772]">
             STREETVIEW
           </span>
           <span className="mt-1 block text-[9px] uppercase tracking-[0.34em] text-[#94A3B8]">
@@ -46,14 +46,14 @@ export function Navbar({ solidDefault = false }: { solidDefault?: boolean }) {
             <Link
               key={item.label}
               href={item.href}
-              className="relative text-xs uppercase tracking-[0.22em] text-[#E1E6ED] transition-colors hover:text-[#C86D44] after:absolute after:-bottom-1 after:left-0 after:h-[1px] after:w-0 after:bg-[#C86D44] after:transition-all after:duration-300 hover:after:w-full"
+              className="relative text-xs uppercase tracking-[0.22em] text-[#E1E6ED] transition-colors hover:text-[#B89772] after:absolute after:-bottom-1 after:left-0 after:h-[1px] after:w-0 after:bg-[#B89772] after:transition-all after:duration-300 hover:after:w-full"
             >
               {item.label}
             </Link>
           ))}
           <Link
             href="/contact"
-            className="border border-[#C86D44]/85 px-5 py-2.5 text-[11px] uppercase tracking-[0.22em] text-[#F7F8FA] transition-all duration-300 hover:bg-[#C86D44] hover:text-[#0D1117]"
+            className="border border-[#B89772]/85 px-5 py-2.5 text-[11px] uppercase tracking-[0.22em] text-[#F8FAFC] transition-all duration-300 hover:bg-[#B89772] hover:text-[#0F141C]"
           >
             Book a Consultation
           </Link>
@@ -63,7 +63,7 @@ export function Navbar({ solidDefault = false }: { solidDefault?: boolean }) {
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="flex h-10 w-10 items-center justify-center border border-white/15 text-[#F7F8FA] lg:hidden"
+          className="flex h-10 w-10 items-center justify-center border border-white/15 text-[#F8FAFC] lg:hidden"
           aria-label="Toggle navigation menu"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -77,7 +77,7 @@ export function Navbar({ solidDefault = false }: { solidDefault?: boolean }) {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="border-t border-white/10 bg-[#0D1117]/96 backdrop-blur-xl lg:hidden"
+            className="border-t border-white/10 bg-[#0F141C]/96 backdrop-blur-xl lg:hidden"
           >
             <div className="flex flex-col space-y-4 px-6 py-8">
               {NAV_LINKS.map((item) => (
@@ -85,7 +85,7 @@ export function Navbar({ solidDefault = false }: { solidDefault?: boolean }) {
                   key={item.label}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="text-sm uppercase tracking-[0.25em] text-[#E1E6ED] hover:text-[#C86D44]"
+                  className="text-sm uppercase tracking-[0.25em] text-[#E1E6ED] hover:text-[#B89772]"
                 >
                   {item.label}
                 </Link>
@@ -93,7 +93,7 @@ export function Navbar({ solidDefault = false }: { solidDefault?: boolean }) {
               <Link
                 href="/contact"
                 onClick={() => setMobileOpen(false)}
-                className="mt-2 inline-block border border-[#C86D44] bg-[#C86D44]/15 px-5 py-3 text-center text-xs uppercase tracking-[0.22em] text-[#F7F8FA]"
+                className="mt-2 inline-block border border-[#B89772] bg-[#B89772]/15 px-5 py-3 text-center text-xs uppercase tracking-[0.22em] text-[#F8FAFC]"
               >
                 Book a Consultation
               </Link>
