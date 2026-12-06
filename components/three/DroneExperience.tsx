@@ -131,7 +131,7 @@ export function DroneExperience() {
       trigger: container,
       start: "top top",
       end: "bottom bottom",
-      scrub: 1.0,
+      scrub: 1.4,
       onUpdate: ({ progress }) => {
         scrollProgressRef.current = progress;
         setProgressPct(Math.round(progress * 100));
@@ -179,7 +179,7 @@ export function DroneExperience() {
         return;
       }
 
-      window.scrollBy(0, dt * 185);
+      window.scrollBy(0, dt * 125);
       rafId = window.requestAnimationFrame(step);
     };
 

@@ -24,7 +24,7 @@ export function DroneModel({
 }: DroneModelProps) {
   const groupRef = useRef<THREE.Group>(null);
   const rotorRefs = useRef<(THREE.Group | null)[]>([]);
-  const prevPos = useRef(new THREE.Vector3(-2.6, 3.0, 17.5));
+    const prevPos = useRef(new THREE.Vector3(-1.4, 3.1, 18.6));
   const velocity = useRef(new THREE.Vector3());
 
   const materials = useMemo(() => {
@@ -137,7 +137,7 @@ export function DroneModel({
   });
 
   return (
-    <group ref={groupRef} position={[-2.6, 3.0, 17.5]} scale={0.88}>
+    <group ref={groupRef} position={[-1.4, 3.1, 18.6]} scale={0.96}>
       {/* Main Lower Carbon Body + Pearl Titanium Upper Shell */}
       <mesh material={materials.carbon} castShadow={shadowsEnabled}>
         <boxGeometry args={[0.28, 0.08, 0.44]} />

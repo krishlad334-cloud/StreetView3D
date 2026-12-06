@@ -1,8 +1,9 @@
 "use client";
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { DevicePerformanceProfile } from "@/hooks/useDevicePerformance";
 import { sampleFlightPath } from "@/src/lib/three/flightPath";
 import { DroneModel } from "./DroneModel";
@@ -22,6 +23,27 @@ interface DroneSceneCanvasProps {
   onFirstFrame?: () => void;
 }
 
+function ProceduralEnvironment() {
+  const { gl } = useThree();
+
+  const envMap = useMemo(() => {
+    const pmrem = new THREE.PMREMGenerator(gl);
+    const roomEnv = new RoomEnvironment();
+    const target = pmrem.fromScene(roomEnv, 0.04);
+    roomEnv.dispose();
+    pmrem.dispose();
+    return target.texture;
+  }, [gl]);
+
+  useEffect(() => {
+    return () => {
+      envMap.dispose();
+    };
+  }, [envMap]);
+
+  return <primitive object={envMap} attach="environment" />;
+}
+
 function AmbientMotes({ count }: { count: number }) {
   const pointsRef = useRef<THREE.Points>(null);
 
@@ -37,7 +59,7 @@ function AmbientMotes({ count }: { count: number }) {
 
   useFrame((state) => {
     if (pointsRef.current) {
-      pointsRef.current.rotation.y = state.clock.elapsedTime * 0.014;
+      pointsRef.current.rotation.y = state.clock.elapsedTime * 0.012;
     }
   });
 
@@ -48,9 +70,9 @@ function AmbientMotes({ count }: { count: number }) {
       </bufferGeometry>
       <pointsMaterial
         color="#f5d0b5"
-        size={0.045}
+        size={0.04}
         transparent
-        opacity={0.38}
+        opacity={0.32}
         sizeAttenuation
       />
     </points>
@@ -64,10 +86,10 @@ function FlightRig({
   onFirstFrame,
 }: DroneSceneCanvasProps) {
   const { camera } = useThree();
-  const droneTargetRef = useRef(new THREE.Vector3(-1.6, 3.3, 18.2));
-  const lookAtRef = useRef(new THREE.Vector3(0, 2.9, 3.5));
+  const droneTargetRef = useRef(new THREE.Vector3(-1.4, 3.1, 18.6));
+  const lookAtRef = useRef(new THREE.Vector3(-0.78, 2.95, 12.18));
   const doorOpenRef = useRef(0);
-  const smoothedLookAt = useRef(new THREE.Vector3(0, 2.9, 3.5));
+  const smoothedLookAt = useRef(new THREE.Vector3(-0.78, 2.95, 12.18));
   const ambientLightRef = useRef<THREE.AmbientLight>(null);
   const fogRef = useRef<THREE.FogExp2>(null);
   const signaledReady = useRef(false);
@@ -86,17 +108,17 @@ function FlightRig({
     doorOpenRef.current = THREE.MathUtils.lerp(
       doorOpenRef.current,
       sample.doorOpenProgress,
-      1 - Math.exp(-dt * 8)
+      1 - Math.exp(-dt * 7)
     );
 
     const camGoal = sample.cameraPosition.clone();
     if (scrollProgressRef.current < 0.015) {
-      camGoal.x += Math.sin(state.clock.elapsedTime * 0.5) * 0.45;
-      camGoal.y += Math.cos(state.clock.elapsedTime * 0.4) * 0.16;
+      camGoal.x += Math.sin(state.clock.elapsedTime * 0.45) * 0.35;
+      camGoal.y += Math.cos(state.clock.elapsedTime * 0.38) * 0.1;
     }
 
-    camera.position.lerp(camGoal, 1 - Math.exp(-dt * 7.5));
-    smoothedLookAt.current.lerp(sample.lookAtTarget, 1 - Math.exp(-dt * 8.5));
+    camera.position.lerp(camGoal, 1 - Math.exp(-dt * 6.5));
+    smoothedLookAt.current.lerp(sample.lookAtTarget, 1 - Math.exp(-dt * 7.5));
     camera.lookAt(smoothedLookAt.current);
 
     if (ambientLightRef.current) {
@@ -116,7 +138,6 @@ function FlightRig({
     }
   });
 
-  // Progressive room mounting around the 7-room tour
   const showLiving = activeStageIdx <= 3;
   const showDrawing = activeStageIdx >= 1 && activeStageIdx <= 4;
   const showKitchen = activeStageIdx >= 2 && activeStageIdx <= 5;
@@ -128,13 +149,15 @@ function FlightRig({
   return (
     <>
       <color attach="background" args={["#1b2330"]} />
-      <fogExp2 ref={fogRef} attach="fog" args={["#1b2330", 0.008]} />
+      <fogExp2 ref={fogRef} attach="fog" args={["#1b2330", 0.0065]} />
 
-      <ambientLight ref={ambientLightRef} intensity={0.95} color="#fff3e2" />
-      <hemisphereLight args={["#ffe6c7", "#334155", 0.95]} />
+      <ProceduralEnvironment />
+
+      <ambientLight ref={ambientLightRef} intensity={0.85} color="#fff3e2" />
+      <hemisphereLight args={["#ffe8cc", "#334155", 0.85]} />
       <directionalLight
         position={[18, 28, 24]}
-        intensity={2.1}
+        intensity={2.2}
         color="#ffe2bd"
         castShadow={shadowsEnabled}
         shadow-mapSize-width={1024}
@@ -145,7 +168,7 @@ function FlightRig({
         shadow-camera-top={24}
         shadow-camera-bottom={-24}
       />
-      <directionalLight position={[-16, 14, 18]} intensity={0.85} color="#cbd5e1" />
+      <directionalLight position={[-16, 14, 18]} intensity={0.75} color="#cbd5e1" />
 
       <AmbientMotes count={particleCount} />
 
@@ -181,12 +204,12 @@ export default function DroneSceneCanvas({
       <Canvas
         shadows={shadowsEnabled}
         dpr={dpr}
-        camera={{ position: [-1.2, 3.6, 21.4], fov: 46, near: 0.1, far: 180 }}
+        camera={{ position: [-1.05, 3.25, 21.5], fov: 46, near: 0.1, far: 180 }}
         gl={{
           antialias: !isMobile,
           powerPreference: "high-performance",
           toneMapping: THREE.ACESFilmicToneMapping,
-          toneMappingExposure: 1.18,
+          toneMappingExposure: 1.12,
         }}
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
       >

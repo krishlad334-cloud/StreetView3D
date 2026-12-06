@@ -1,13 +1,15 @@
 import * as THREE from "three";
 
-type TextureKind =
+export type TextureKind =
   | "calacatta"
   | "nero-marquina"
   | "travertine"
   | "oak-floor"
   | "fluted-walnut"
   | "linen"
-  | "venetian-plaster";
+  | "venetian-plaster"
+  | "lawn"
+  | "pool-tile";
 
 const textureCache = new Map<string, THREE.CanvasTexture>();
 
@@ -19,55 +21,84 @@ function createCanvas(size = 512): [HTMLCanvasElement, CanvasRenderingContext2D]
   return [canvas, ctx];
 }
 
-function generateTexture(kind: TextureKind, repeatX = 1, repeatY = 1): THREE.CanvasTexture {
+function drawTileGrid(
+  ctx: CanvasRenderingContext2D,
+  w: number,
+  h: number,
+  cols: number,
+  rows: number,
+  groutColor: string
+) {
+  ctx.strokeStyle = groutColor;
+  ctx.lineWidth = 2;
+  const cellW = w / cols;
+  const cellH = h / rows;
+  for (let c = 1; c < cols; c++) {
+    ctx.beginPath();
+    ctx.moveTo(c * cellW, 0);
+    ctx.lineTo(c * cellW, h);
+    ctx.stroke();
+  }
+  for (let r = 1; r < rows; r++) {
+    ctx.beginPath();
+    ctx.moveTo(0, r * cellH);
+    ctx.lineTo(w, r * cellH);
+    ctx.stroke();
+  }
+}
+
+function generateTexture(
+  kind: TextureKind,
+  repeatX = 1,
+  repeatY = 1
+): THREE.CanvasTexture {
   const [canvas, ctx] = createCanvas(512);
   const w = canvas.width;
   const h = canvas.height;
 
   if (kind === "calacatta") {
-    ctx.fillStyle = "#f4f0e8";
+    ctx.fillStyle = "#f2eee6";
     ctx.fillRect(0, 0, w, h);
 
-    // Subtle warm cloudy undertones
-    for (let i = 0; i < 14; i++) {
+    for (let i = 0; i < 16; i++) {
       const grad = ctx.createRadialGradient(
         (i * 97) % w,
         (i * 151) % h,
         10,
         (i * 97) % w,
         (i * 151) % h,
-        160
+        170
       );
-      grad.addColorStop(0, "rgba(218, 206, 188, 0.25)");
-      grad.addColorStop(1, "rgba(244, 240, 232, 0)");
+      grad.addColorStop(0, "rgba(212, 200, 182, 0.28)");
+      grad.addColorStop(1, "rgba(242, 238, 230, 0)");
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
     }
 
-    // Gold and warm grey marble veining
-    for (let v = 0; v < 12; v++) {
+    for (let v = 0; v < 14; v++) {
       ctx.beginPath();
       let x = (v * 63) % w;
       let y = 0;
       ctx.moveTo(x, y);
       while (y < h) {
-        y += 18;
+        y += 16;
         x += Math.sin(y * 0.025 + v) * 16 + (v % 2 === 0 ? 5 : -4);
         ctx.lineTo(x, y);
       }
       ctx.strokeStyle =
-        v % 3 === 0 ? "rgba(185, 152, 95, 0.42)" : "rgba(135, 128, 120, 0.32)";
-      ctx.lineWidth = v % 3 === 0 ? 2.2 : 1.4;
+        v % 3 === 0 ? "rgba(185, 130, 92, 0.38)" : "rgba(125, 122, 118, 0.3)";
+      ctx.lineWidth = v % 3 === 0 ? 2.1 : 1.3;
       ctx.stroke();
     }
+    drawTileGrid(ctx, w, h, 2, 2, "rgba(175, 168, 158, 0.45)");
   } else if (kind === "nero-marquina") {
-    ctx.fillStyle = "#161514";
+    ctx.fillStyle = "#15171c";
     ctx.fillRect(0, 0, w, h);
 
-    for (let v = 0; v < 10; v++) {
+    for (let v = 0; v < 12; v++) {
       ctx.beginPath();
       let x = 0;
-      let y = (v * 57) % h;
+      let y = (v * 53) % h;
       ctx.moveTo(x, y);
       while (x < w) {
         x += 16;
@@ -75,31 +106,35 @@ function generateTexture(kind: TextureKind, repeatX = 1, repeatY = 1): THREE.Can
         ctx.lineTo(x, y);
       }
       ctx.strokeStyle =
-        v % 4 === 0 ? "rgba(214, 182, 118, 0.45)" : "rgba(242, 238, 232, 0.55)";
+        v % 4 === 0 ? "rgba(208, 136, 98, 0.42)" : "rgba(235, 238, 242, 0.48)";
       ctx.lineWidth = v % 4 === 0 ? 1.8 : 1.1;
       ctx.stroke();
     }
+    drawTileGrid(ctx, w, h, 2, 2, "rgba(45, 48, 54, 0.65)");
   } else if (kind === "travertine") {
-    ctx.fillStyle = "#dfd5c5";
+    ctx.fillStyle = "#dcd2c2";
     ctx.fillRect(0, 0, w, h);
     for (let y = 0; y < h; y += 3) {
-      const alpha = 0.04 + (Math.sin(y * 0.14) + 1) * 0.05;
-      ctx.fillStyle = y % 6 === 0 ? `rgba(170,153,128,${alpha})` : `rgba(245,238,225,${alpha})`;
+      const alpha = 0.045 + (Math.sin(y * 0.16) + 1) * 0.05;
+      ctx.fillStyle =
+        y % 6 === 0
+          ? `rgba(164,148,125,${alpha})`
+          : `rgba(244,238,226,${alpha})`;
       ctx.fillRect(0, y, w, 2);
     }
+    drawTileGrid(ctx, w, h, 2, 4, "rgba(140, 128, 112, 0.42)");
   } else if (kind === "oak-floor") {
-    ctx.fillStyle = "#8a6846";
+    ctx.fillStyle = "#8a6745";
     ctx.fillRect(0, 0, w, h);
     const plankHeight = 64;
     for (let row = 0; row < h / plankHeight; row++) {
       const y = row * plankHeight;
       const shade = (row % 3) * 8 - 8;
-      ctx.fillStyle = `rgb(${136 + shade}, ${102 + shade}, ${69 + shade})`;
+      ctx.fillStyle = `rgb(${134 + shade}, ${100 + shade}, ${67 + shade})`;
       ctx.fillRect(0, y, w, plankHeight - 2);
 
-      // Wood grain lines
       for (let g = 0; g < 14; g++) {
-        ctx.strokeStyle = "rgba(62, 42, 24, 0.2)";
+        ctx.strokeStyle = "rgba(58, 38, 22, 0.22)";
         ctx.lineWidth = 1;
         ctx.beginPath();
         const gy = y + 4 + g * 4;
@@ -107,29 +142,28 @@ function generateTexture(kind: TextureKind, repeatX = 1, repeatY = 1): THREE.Can
         ctx.bezierCurveTo(w * 0.33, gy + 2, w * 0.66, gy - 2, w, gy);
         ctx.stroke();
       }
-      // Plank seam
-      ctx.fillStyle = "rgba(42, 28, 16, 0.55)";
+      ctx.fillStyle = "rgba(40, 26, 15, 0.55)";
       ctx.fillRect(0, y + plankHeight - 2, w, 2);
       const jointX = ((row * 173 + 90) % (w - 40)) + 20;
       ctx.fillRect(jointX, y, 2, plankHeight);
     }
   } else if (kind === "fluted-walnut") {
-    ctx.fillStyle = "#4b3423";
+    ctx.fillStyle = "#483121";
     ctx.fillRect(0, 0, w, h);
     const fluteWidth = 16;
     for (let x = 0; x < w; x += fluteWidth) {
       const grad = ctx.createLinearGradient(x, 0, x + fluteWidth, 0);
-      grad.addColorStop(0, "#2b1c12");
-      grad.addColorStop(0.35, "#6b4c35");
-      grad.addColorStop(0.65, "#593e2a");
-      grad.addColorStop(1, "#23170e");
+      grad.addColorStop(0, "#26180f");
+      grad.addColorStop(0.35, "#6b4b34");
+      grad.addColorStop(0.65, "#563b27");
+      grad.addColorStop(1, "#20140c");
       ctx.fillStyle = grad;
       ctx.fillRect(x, 0, fluteWidth, h);
     }
   } else if (kind === "linen") {
-    ctx.fillStyle = "#ebe4d8";
+    ctx.fillStyle = "#eae3d7";
     ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = "rgba(180, 168, 152, 0.22)";
+    ctx.strokeStyle = "rgba(175, 163, 147, 0.22)";
     ctx.lineWidth = 1;
     for (let i = 0; i < w; i += 6) {
       ctx.beginPath();
@@ -141,15 +175,41 @@ function generateTexture(kind: TextureKind, repeatX = 1, repeatY = 1): THREE.Can
       ctx.lineTo(w, i);
       ctx.stroke();
     }
+  } else if (kind === "lawn") {
+    ctx.fillStyle = "#223322";
+    ctx.fillRect(0, 0, w, h);
+    for (let i = 0; i < 650; i++) {
+      const gx = (i * 79) % w;
+      const gy = (i * 131) % h;
+      ctx.fillStyle = i % 2 === 0 ? "#2b4129" : "#1c2b1c";
+      ctx.fillRect(gx, gy, 3, 6);
+    }
+  } else if (kind === "pool-tile") {
+    ctx.fillStyle = "#123442";
+    ctx.fillRect(0, 0, w, h);
+    for (let i = 0; i < 18; i++) {
+      const grad = ctx.createRadialGradient(
+        (i * 113) % w,
+        (i * 179) % h,
+        5,
+        (i * 113) % w,
+        (i * 179) % h,
+        90
+      );
+      grad.addColorStop(0, "rgba(92, 200, 224, 0.22)");
+      grad.addColorStop(1, "rgba(18, 52, 66, 0)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+    }
+    drawTileGrid(ctx, w, h, 8, 8, "rgba(11, 34, 44, 0.55)");
   } else {
-    // venetian-plaster
-    ctx.fillStyle = "#e8e0d3";
+    ctx.fillStyle = "#e6dfd4";
     ctx.fillRect(0, 0, w, h);
     for (let i = 0; i < 24; i++) {
       const cx = (i * 89) % w;
       const cy = (i * 137) % h;
       const grad = ctx.createRadialGradient(cx, cy, 8, cx, cy, 120);
-      grad.addColorStop(0, "rgba(255, 250, 242, 0.22)");
+      grad.addColorStop(0, "rgba(255, 250, 242, 0.24)");
       grad.addColorStop(1, "rgba(210, 198, 180, 0)");
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
